@@ -1,0 +1,12 @@
+pages:
+  script:
+    - mkdir -p public
+    - cp index.html news.html courses.html books.html tests.html contact.html public/
+    - cp -r css public/
+    - cp -r js public/
+    - cp -r img public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
