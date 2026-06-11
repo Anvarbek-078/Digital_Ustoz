@@ -8,6 +8,19 @@ document.querySelectorAll('.faq-item .faq-q').forEach(function (q) {
   });
 });
 
+// Animatsion bloklar uchun avtomatik reveal va bosqichli kechikish
+function setupStaggeredReveal(selector, staggerStep) {
+  var items = document.querySelectorAll(selector);
+  items.forEach(function (el, index) {
+    if (!el.classList.contains('reveal')) {
+      el.classList.add('reveal');
+    }
+    el.style.transitionDelay = ((index % staggerStep) * 80) + 'ms';
+  });
+}
+
+setupStaggeredReveal('.feature-card, .price-card, .news-card, .review, .faq-item, .contact-info, .contact-form, .quiz, .info-box', 4);
+
 // Statistika sonlarini animatsiya bilan ko'rsatish
 function animateCount(el) {
   var target = parseInt(el.getAttribute('data-count'), 10);
@@ -43,6 +56,32 @@ if (toTop) {
   });
   toTop.addEventListener('click', function () {
     window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+}
+
+// Login holatiga qarab auth linkni kirish yoki chiqishga aylantirish
+function getCurrentAuthUser() {
+  try {
+    var raw = localStorage.getItem('du_current_user');
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function logoutUser() {
+  localStorage.removeItem('du_current_user');
+  window.location.href = 'index.html';
+}
+
+var authLink = document.querySelector('.main-nav .auth-link');
+var currentAuthUser = getCurrentAuthUser();
+if (authLink && currentAuthUser) {
+  authLink.textContent = 'Chiqish';
+  authLink.href = '#';
+  authLink.addEventListener('click', function (event) {
+    event.preventDefault();
+    logoutUser();
   });
 }
 

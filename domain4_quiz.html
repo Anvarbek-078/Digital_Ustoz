@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IC3 GS6 Level 2 — Domain 4 Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c27;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);--accent:#6c5ce7;--accent2:#a29bfe;--glow:rgba(108,92,231,0.3);--teal:#00cec9;--teal-dim:rgba(0,206,201,0.15);--green:#55efc4;--green-dim:rgba(85,239,196,0.12);--red:#fd79a8;--red-dim:rgba(253,121,168,0.12);--amber:#fdcb6e;--text:#f0f0f8;--text2:#9898b8;--text3:#5a5a7a;--r:16px;--rs:10px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(108,92,231,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(108,92,231,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(108,92,231,0.12) 0%,transparent 70%);pointer-events:none;z-index:0}
+.page{position:relative;z-index:1}
+.header{padding:18px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.92);backdrop-filter:blur(20px)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;letter-spacing:-0.5px}
+.logo span{color:var(--accent2)}
+.htag{font-size:11px;font-weight:500;color:var(--accent2);background:rgba(108,92,231,0.15);border:1px solid rgba(108,92,231,0.3);padding:4px 12px;border-radius:20px;letter-spacing:.4px}
+.hscore{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text2);display:none}
+.hscore span{color:var(--accent2)}
+.screen{display:none}
+.screen.active{display:block;animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* START */
+.sw{max-width:700px;margin:0 auto;padding:52px 22px;text-align:center}
+.sbadge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:500;color:var(--teal);background:var(--teal-dim);border:1px solid rgba(0,206,201,0.25);padding:5px 14px;border-radius:20px;margin-bottom:26px;text-transform:uppercase;letter-spacing:.5px}
+.sbadge::before{content:"●";font-size:7px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(32px,6vw,56px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sdesc{font-size:15px;color:var(--text2);line-height:1.7;max-width:440px;margin:0 auto 40px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:36px}
+.sgc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 10px;transition:border-color .2s,transform .2s}
+.sgc:hover{border-color:var(--border2);transform:translateY(-2px)}
+.sgn{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--accent2);line-height:1;margin-bottom:5px}
+.sgl{font-size:12px;color:var(--text2)}
+.seclist{display:flex;flex-direction:column;gap:9px;margin-bottom:36px;text-align:left}
+.srow{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);padding:12px 16px}
+.sdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dp{background:var(--accent2)}.dt{background:var(--teal)}.da{background:var(--amber)}.dg{background:var(--green)}
+.srtxt{font-size:13px;color:var(--text)}
+.srcnt{margin-left:auto;font-size:11px;color:var(--text3);font-family:'Syne',sans-serif;font-weight:600}
+.notice{background:rgba(253,121,168,0.08);border:1px solid rgba(253,121,168,0.2);border-radius:var(--rs);padding:13px 16px;font-size:13px;color:var(--text2);margin-bottom:26px;text-align:left;line-height:1.6}
+.notice strong{color:var(--red)}
+.btnstart{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fff;background:var(--accent);border:none;padding:14px 42px;border-radius:50px;cursor:pointer;letter-spacing:.5px;transition:transform .15s,box-shadow .15s;box-shadow:0 0 40px var(--glow)}
+.btnstart:hover{transform:scale(1.03);box-shadow:0 0 60px var(--glow)}
+
+/* QUIZ */
+.ql{max-width:740px;margin:0 auto;padding:32px 22px}
+.pw{margin-bottom:26px}
+.pm{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pl{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text2)}
+.pp{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--accent2)}
+.pt{height:4px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,var(--accent),var(--teal));border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:3px 11px;border-radius:20px;margin-bottom:12px;letter-spacing:.4px;text-transform:uppercase}
+.cp{background:rgba(108,92,231,0.15);color:var(--accent2);border:1px solid rgba(108,92,231,0.25)}
+.ct{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(0,206,201,0.25)}
+.ca{background:rgba(253,203,110,0.1);color:var(--amber);border:1px solid rgba(253,203,110,0.2)}
+.cg{background:var(--green-dim);color:var(--green);border:1px solid rgba(85,239,196,0.2)}
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:26px 26px;margin-bottom:13px}
+.qnum{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;color:var(--text3);margin-bottom:9px;letter-spacing:1px;text-transform:uppercase}
+.qtxt{font-size:17px;font-weight:500;line-height:1.55;color:var(--text)}
+.tfbadge{display:inline-block;font-size:11px;font-weight:600;padding:2px 10px;border-radius:20px;margin-left:10px;vertical-align:middle;background:rgba(253,203,110,0.15);color:var(--amber);border:1px solid rgba(253,203,110,0.25);letter-spacing:.5px}
+.og{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.ob{display:flex;align-items:flex-start;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);padding:13px 16px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s,transform .1s;width:100%;font-family:inherit}
+.ob:hover:not(.locked){border-color:var(--border2);background:var(--surface2);transform:translateX(3px)}
+.ob.locked{cursor:default}
+.ol{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text3);min-width:26px;height:26px;border-radius:7px;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,color .15s}
+.ot{font-size:14px;color:var(--text2);line-height:1.5;padding-top:2px;flex:1;transition:color .15s}
+.oi{margin-left:auto;font-size:15px;flex-shrink:0;opacity:0;transition:opacity .2s}
+.ob.selected{border-color:rgba(108,92,231,.5);background:rgba(108,92,231,.08)}
+.ob.selected .ol{background:var(--accent);color:#fff}
+.ob.selected .ot{color:var(--text)}
+.ob.correct{border-color:rgba(85,239,196,.5);background:var(--green-dim)}
+.ob.correct .ol{background:var(--green);color:#000}
+.ob.correct .ot{color:var(--green)}
+.ob.correct .oi{opacity:1}
+.ob.wrong{border-color:rgba(253,121,168,.5);background:var(--red-dim)}
+.ob.wrong .ol{background:var(--red);color:#000}
+.ob.wrong .ot{color:var(--red);text-decoration:line-through;text-decoration-color:rgba(253,121,168,.5)}
+.ob.wrong .oi{opacity:1}
+.explain{background:var(--surface2);border-radius:var(--rs);padding:12px 15px;font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:13px;border-left:3px solid var(--accent);display:none}
+.explain.show{display:block;animation:sd .2s ease}
+@keyframes sd{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.explain.ec{border-color:var(--green)}
+.explain.ew{border-color:var(--red)}
+.nr{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bn{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;padding:11px 22px;border-radius:50px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all .15s;letter-spacing:.3px}
+.bn:hover:not(:disabled){background:var(--surface2);color:var(--text)}
+.bn:disabled{opacity:.3;cursor:default}
+.bn.pri{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 0 24px var(--glow)}
+.bn.pri:hover{background:#7c6df0}
+.sm{display:flex;align-items:center;gap:14px}
+.mc{font-size:13px;font-family:'Syne',sans-serif;font-weight:600;color:var(--green)}
+.mw{font-size:13px;font-family:'Syne',sans-serif;font-weight:600;color:var(--red)}
+
+/* RESULT */
+.rw{max-width:720px;margin:0 auto;padding:44px 22px}
+.rh{text-align:center;margin-bottom:34px}
+.remoji{font-size:58px;margin-bottom:12px}
+.rgt{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
+.rbig{font-family:'Syne',sans-serif;font-size:clamp(42px,9vw,72px);font-weight:800;letter-spacing:-3px;line-height:1;margin-bottom:6px;background:linear-gradient(135deg,#fff 0%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rsub{font-size:15px;color:var(--text2);margin-bottom:26px}
+.rst{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:32px}
+.rsc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 10px;text-align:center}
+.rsn{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1;margin-bottom:4px}
+.rsl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.secscores{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:32px}
+.ssc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px 14px}
+.ssclbl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:7px}
+.sscn{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;line-height:1;margin-bottom:6px}
+.sscb{height:3px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.sscf{height:100%;border-radius:3px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.rvwtitle{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:13px;color:var(--text)}
+.ri{background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);padding:13px 17px;margin-bottom:8px;border-left:3px solid var(--red)}
+.riq{font-size:14px;font-weight:500;color:var(--text);margin-bottom:7px;line-height:1.5}
+.riy{font-size:13px;color:var(--red);margin-bottom:3px}
+.ric{font-size:13px;color:var(--green);margin-bottom:3px}
+.riex{font-size:12px;color:var(--text3);line-height:1.5;margin-top:4px;padding-top:6px;border-top:1px solid var(--border)}
+.acmsg{text-align:center;padding:26px;background:var(--green-dim);border:1px solid rgba(85,239,196,.2);border-radius:var(--r);font-size:15px;color:var(--green)}
+.btnhome{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;padding:13px 36px;border-radius:50px;border:none;background:var(--accent);color:#fff;cursor:pointer;transition:transform .1s,box-shadow .15s;box-shadow:0 0 24px var(--glow);letter-spacing:.5px;margin-top:24px}
+.btnhome:hover{transform:scale(1.03)}
+
+@media(max-width:580px){.sg{grid-template-columns:repeat(2,1fr)}.rst{grid-template-columns:repeat(2,1fr)}.secscores{grid-template-columns:1fr}.header{padding:14px 16px}.qcard{padding:18px 16px}.qtxt{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="header">
+  <div class="logo">IC3 <span>GS6</span></div>
+  <div class="htag">Domain 4 &mdash; Content Creation</div>
+  <div class="hscore" id="hscore">Ball: <span id="hsval">0</span>/50</div>
+</header>
+
+<!-- START -->
+<div id="scr-start" class="screen active">
+  <div class="sw">
+    <div class="sbadge">IC3 GS6 Level 2</div>
+    <h1 class="stitle">Content Creation Quiz</h1>
+    <p class="sdesc">Domain 4 bo&#699;yicha 50 ta savol: PowerPoint, Excel, Video Editing, File Management, IP Rights va File Formats.</p>
+    <div class="sg">
+      <div class="sgc"><div class="sgn">30</div><div class="sgl">Ko&#699;p tanlovli</div></div>
+      <div class="sgc"><div class="sgn">8</div><div class="sgl">Vaziyat savollari</div></div>
+      <div class="sgc"><div class="sgn">12</div><div class="sgl">True / False</div></div>
+      <div class="sgc"><div class="sgn">50</div><div class="sgl">Jami savollar</div></div>
+    </div>
+    <div class="seclist">
+      <div class="srow"><div class="sdot dp"></div><span class="srtxt">PowerPoint: Animations, Slide Master, Transitions (Q1&ndash;10)</span><span class="srcnt">Q1&ndash;10</span></div>
+      <div class="srow"><div class="sdot dt"></div><span class="srtxt">Excel, Image &amp; Video Editing (Q11&ndash;20)</span><span class="srcnt">Q11&ndash;20</span></div>
+      <div class="srow"><div class="sdot da"></div><span class="srtxt">Keyboarding, Track Changes, Shortcuts (Q21&ndash;30)</span><span class="srcnt">Q21&ndash;30</span></div>
+      <div class="srow"><div class="sdot dg"></div><span class="srtxt">File Management, IP Rights, File Formats (Q31&ndash;50)</span><span class="srcnt">Q31&ndash;50</span></div>
+    </div>
+    <div class="notice"><strong>&#9888; Eslatma:</strong> Har bir savolda javob tanlanishi bilan <strong>darhol to&#699;g&#699;ri javob</strong> va izoh ko&#699;rsatiladi. Test oxirida to&#699;liq natija va xato tahlili chiqadi.</div>
+    <button class="btnstart" onclick="startQuiz()">Testni boshlash &rarr;</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="scr-quiz" class="screen">
+  <div class="ql">
+    <div class="pw">
+      <div class="pm"><span class="pl" id="qctr">Savol 1 / 50</span><span class="pp" id="qpct">2%</span></div>
+      <div class="pt"><div class="pf" id="pfill" style="width:2%"></div></div>
+    </div>
+    <div class="chip cp" id="secchip">PowerPoint</div>
+    <div class="qcard">
+      <div class="qnum" id="qnum">SAVOL 01</div>
+      <div class="qtxt" id="qtxt">...</div>
+    </div>
+    <div class="og" id="opts"></div>
+    <div class="explain" id="exbox"></div>
+    <div class="nr">
+      <button class="bn" id="btn-prev" onclick="goNav(-1)" disabled>&#8592; Oldingi</button>
+      <div class="sm"><span class="mc" id="mc">&#10003; 0</span><span class="mw" id="mw">&#10007; 0</span></div>
+      <button class="bn pri" id="btn-next" onclick="goNav(1)">Keyingi &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="scr-result" class="screen">
+  <div class="rw">
+    <div class="rh">
+      <div class="remoji" id="remoji">&#127942;</div>
+      <div class="rgt" id="rgrade">AJOYIB</div>
+      <div class="rbig" id="rbig">0/50</div>
+      <div class="rsub" id="rsub">Natijangiz</div>
+    </div>
+    <div class="rst">
+      <div class="rsc"><div class="rsn" id="rcor" style="color:var(--green)">0</div><div class="rsl">To&#699;g&#699;ri</div></div>
+      <div class="rsc"><div class="rsn" id="rwrg" style="color:var(--red)">0</div><div class="rsl">Noto&#699;g&#699;ri</div></div>
+      <div class="rsc"><div class="rsn" id="rpct" style="color:var(--accent2)">0%</div><div class="rsl">Foiz</div></div>
+      <div class="rsc"><div class="rsn" id="rltr" style="color:var(--amber)">A</div><div class="rsl">Baho</div></div>
+    </div>
+    <div class="secscores">
+      <div class="ssc"><div class="ssclbl" style="color:var(--accent2)">PowerPoint &amp; Excel</div><div class="sscn" id="ss1" style="color:var(--accent2)">0/20</div><div class="sscb"><div class="sscf" id="sf1" style="background:var(--accent2);width:0%"></div></div></div>
+      <div class="ssc"><div class="ssclbl" style="color:var(--teal)">Keyboarding &amp; File Mgmt</div><div class="sscn" id="ss2" style="color:var(--teal)">0/20</div><div class="sscb"><div class="sscf" id="sf2" style="background:var(--teal);width:0%"></div></div></div>
+      <div class="ssc"><div class="ssclbl" style="color:var(--amber)">IP Rights &amp; Formats</div><div class="sscn" id="ss3" style="color:var(--amber)">0/5</div><div class="sscb"><div class="sscf" id="sf3" style="background:var(--amber);width:0%"></div></div></div>
+      <div class="ssc"><div class="ssclbl" style="color:var(--green)">True / False</div><div class="sscn" id="ss4" style="color:var(--green)">0/12</div><div class="sscb"><div class="sscf" id="sf4" style="background:var(--green);width:0%"></div></div></div>
+    </div>
+    <div style="margin-bottom:32px">
+      <div class="rvwtitle">Xato javoblar tahlili</div>
+      <div id="rvwarea"></div>
+    </div>
+    <div style="text-align:center">
+      <button class="btnhome" onclick="restartQuiz()">&#8635; Qayta ishlash</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+var LTR=['A','B','C','D'];
+var cur=0, ans, rev;
+
+var QQ=[
+/* ── Q1-10: PowerPoint ── */
+{s:"PowerPoint \u2014 Animations & Transitions",c:"cp",
+ q:"Where can users find viewing options to start a PowerPoint presentation from the beginning?",
+ o:["Home tab","Design tab","Slide Show tab","View tab"],a:2,
+ ex:"Slide Show tab > From Beginning. This is where all presentation viewing options are found."},
+
+{s:"PowerPoint \u2014 Animations & Transitions",c:"cp",
+ q:"What type of PowerPoint animation makes an object APPEAR on the slide?",
+ o:["Exit animation","Emphasis animation","Motion Path","Entrance animation"],a:3,
+ ex:"Entrance = object appears/enters. Exit = leaves. Emphasis = effect while already ON slide."},
+
+{s:"PowerPoint \u2014 Animations & Transitions",c:"cp",
+ q:"A user applies the 'Teeter' animation to an image. What type of animation is this?",
+ o:["Entrance","Exit","Emphasis","Motion Path"],a:2,
+ ex:"Teeter is an EMPHASIS animation \u2014 the object shakes to draw attention while staying on screen."},
+
+{s:"PowerPoint \u2014 Animations & Transitions",c:"cp",
+ q:"What animation setting makes an animation start automatically AFTER the previous animation finishes?",
+ o:["On Click","With Previous","After Previous","On Load"],a:2,
+ ex:"After Previous = waits for previous animation to COMPLETE, then starts automatically."},
+
+{s:"PowerPoint \u2014 Animations & Transitions",c:"cp",
+ q:"What should users do regarding excessive transitions in a presentation?",
+ o:["Add more animations","Use extreme transitions to impress","Avoid extreme transitions that could distract","Reduce the slide count"],a:2,
+ ex:"Extreme transitions distract from content. Professional presentations use subtle transitions."},
+
+{s:"PowerPoint \u2014 Slide Master & Templates",c:"cp",
+ q:"What is stored in a Slide Master in PowerPoint?",
+ o:["Only the slide background color","Design information: layout, fonts, colors, logos, and placeholders","The presenter's notes only","The animation settings"],a:1,
+ ex:"Slide Master stores ALL design info: layout, fonts, colors, logos, and placeholder positions."},
+
+{s:"PowerPoint \u2014 Slide Master & Templates",c:"cp",
+ q:"Which PowerPoint file extension is used to save a presentation TEMPLATE?",
+ o:[".pptx",".potx",".ppt",".ppsx"],a:1,
+ ex:".potx = PowerPoint Template. .pptx = regular presentation. .ppsx = slide show."},
+
+{s:"PowerPoint \u2014 Scenario",c:"cp",
+ q:"Dilnoza wants every slide to have the same logo and font. What should she create?",
+ o:["Format each slide individually","Create a Slide Master","Add the logo manually to each slide","Format only the first slide"],a:1,
+ ex:"Slide Master = shared design for all slides. Logo and font added once \u2014 appears on all slides."},
+
+{s:"PowerPoint \u2014 Scenario",c:"cp",
+ q:"Dilnoza saved her presentation as a template (.potx). What does this allow?",
+ o:["Only she can use it","Other employees can also create presentations with the same format","The presentation prints automatically","It compresses the file"],a:1,
+ ex:"Template (.potx) = others can create new presentations with the same corporate format."},
+
+{s:"PowerPoint \u2014 Scenario",c:"cp",
+ q:"Dilnoza added a 'Grow & Turn' animation to slide 3's title. What type of animation is this?",
+ o:["Exit","Motion Path","Emphasis","Entrance"],a:3,
+ ex:"Grow & Turn = Entrance animation \u2014 the object becomes visible as it enters the slide."},
+
+/* ── Q11-20: Excel & Image/Video ── */
+{s:"Excel \u2014 Features & Formatting",c:"ct",
+ q:"What does the AutoFill feature do when you drag the fill handle in Excel?",
+ o:["Automatically formats cells","Continues a sequence such as months, dates, or numbers","Deletes the cell content","Merges the cells"],a:1,
+ ex:"AutoFill = continues sequences (Jan\u2192Feb\u2192Mar, 1\u21922\u21923) or duplicates data."},
+
+{s:"Excel \u2014 Features & Formatting",c:"ct",
+ q:"Which Excel formatting applies a currency symbol like $ to numerical data?",
+ o:["General format","Percentage format","Accounting format","Date format"],a:2,
+ ex:"Accounting format = applies currency symbol ($) with consistent decimal alignment."},
+
+{s:"Excel \u2014 Features & Formatting",c:"ct",
+ q:"A user creates a table in Excel and wants totals calculated for each column. What should they add?",
+ o:["A new worksheet","A Total Row","A header row","A chart"],a:1,
+ ex:"Table Design > Total Row automatically calculates totals (SUM, AVERAGE, etc.) for table columns."},
+
+{s:"Image Editing",c:"ct",
+ q:"What does the Red-eye tool do in a photo editor?",
+ o:["Removes background color","Corrects red reflections in eyes caused by camera flash","Adds a red tint to the image","Enhances the eye color"],a:1,
+ ex:"Red-eye = corrects the red reflection in eyes caused by camera flash. Common in portrait photos."},
+
+{s:"Image Editing",c:"ct",
+ q:"In photo editing, what does the 'Save a copy' option do?",
+ o:["Replaces the original file with the edited version","Saves a new copy while keeping the ORIGINAL file unchanged","Deletes the original file","Exports to a different format"],a:1,
+ ex:"Save a copy = NEW file with edits + ORIGINAL stays untouched."},
+
+{s:"Image Editing",c:"ct",
+ q:"What does the Spot fix tool do in image editing?",
+ o:["Removes red-eye","Corrects blemishes and imperfections in an image","Adds a spotlight effect","Adjusts color spots"],a:1,
+ ex:"Spot fix = removes blemishes, spots, and skin imperfections. Different from Red-eye tool."},
+
+{s:"Video Editing",c:"ct",
+ q:"In video editing, what is a 'CUT'?",
+ o:["The process of removing a clip","The simplest transition between two video clips","Splitting a video into two pieces","Cropping the edges of a video"],a:1,
+ ex:"A cut = the transition between two clips. It is the simplest and most common video transition."},
+
+{s:"Video Editing",c:"ct",
+ q:"What does TRIMMING a video mean?",
+ o:["Splitting it into multiple clips","Adjusting the color of the video","Selecting only the section you plan to use and cutting the rest","Inserting a clip into a sequence"],a:2,
+ ex:"Trimming = setting in/out points to keep only the desired portion of the video."},
+
+{s:"Video Editing",c:"ct",
+ q:"What does SPLICING a video clip mean?",
+ o:["Cutting the clip in half","Inserting a clip into a sequence without overwriting existing clips","Removing the edges of the video","Joining two clips permanently"],a:1,
+ ex:"Splicing = inserting a clip INTO a sequence, pushing other clips ASIDE (not overwriting them)."},
+
+{s:"Video Editing",c:"ct",
+ q:"What does CROPPING a video refer to?",
+ o:["Reducing the video's duration","Removing the edges of the video to remove content or fit a screen size","Splitting the video into segments","Adding transitions between clips"],a:1,
+ ex:"Cropping video = removing edges. Different from trimming which cuts duration."},
+
+/* ── Q21-30: Keyboarding & Track Changes ── */
+{s:"Keyboarding \u2014 Ergonomics",c:"ca",
+ q:"How far should the screen be from a user's eyes when keyboarding?",
+ o:["5 inches","10 inches","20 inches","30 inches"],a:2,
+ ex:"20 inches (about 50cm) = recommended distance to prevent eye strain."},
+
+{s:"Keyboarding \u2014 Ergonomics",c:"ca",
+ q:"At what angle should arms be bent when keyboarding?",
+ o:["45 degrees","60 degrees","90 degrees","120 degrees"],a:2,
+ ex:"90 degrees = correct ergonomic arm position for keyboarding."},
+
+{s:"Keyboarding \u2014 Home Row",c:"ca",
+ q:"Which home row keys have a raised bump (tactile indicator) to help position fingers?",
+ o:["D and K","A and semicolon (;)","F and J","G and H"],a:2,
+ ex:"F and J have raised bumps. Left index finger on F, right index finger on J."},
+
+{s:"Keyboarding \u2014 Home Row",c:"ca",
+ q:"What is considered a proficient typing speed?",
+ o:["20 words per minute","30 words per minute","40 words per minute","60 words per minute"],a:2,
+ ex:"40 WPM = proficient. Below 40 = developing. Above 60 = advanced."},
+
+{s:"Track Changes & Shortcuts",c:"ca",
+ q:"Where is the Track Changes feature found in Microsoft Word?",
+ o:["Home tab","Insert tab","Review tab","View tab"],a:2,
+ ex:"Review tab > Track Changes group. Also contains Accept, Reject, and Comments."},
+
+{s:"Track Changes & Shortcuts",c:"ca",
+ q:"A user wants to accept ALL tracked changes at once. What should they use?",
+ o:["Accept > Accept This Change","Reject > Reject All Changes","Accept > Accept All Changes","Review > Approve"],a:2,
+ ex:"Review > Accept > Accept All Changes accepts every tracked change in the document at once."},
+
+{s:"Track Changes & Shortcuts",c:"ca",
+ q:"Which keyboard shortcut is used to UNDO an action?",
+ o:["Ctrl+Y","Ctrl+Z","Ctrl+X","Ctrl+U"],a:1,
+ ex:"Ctrl+Z = Undo. Ctrl+Y = Redo. Remember: Z = go back (undo)."},
+
+{s:"Track Changes & Shortcuts",c:"ca",
+ q:"Which paste option in Word removes most formatting, keeping only emphasis like bold and italics?",
+ o:["Keep Source Formatting","Merge Formatting","Keep Text Only","Paste Special"],a:2,
+ ex:"Keep Text Only = removes formatting except emphasis (bold/italic). Useful for plain text."},
+
+{s:"Track Changes & Shortcuts",c:"ca",
+ q:"What is the keyboard shortcut to SELECT ALL content in a document?",
+ o:["Ctrl+S","Ctrl+A","Ctrl+C","Ctrl+P"],a:1,
+ ex:"Ctrl+A = Select All. Ctrl+S = Save. Ctrl+C = Copy. Ctrl+P = Print."},
+
+{s:"Track Changes & Shortcuts",c:"ca",
+ q:"A user wants to quickly FIND AND REPLACE a word throughout a document. Which shortcut should they use?",
+ o:["Ctrl+F","Ctrl+H","Ctrl+G","Ctrl+R"],a:1,
+ ex:"Ctrl+H = Find & Replace. Ctrl+F = Find only."},
+
+/* ── Q31-38: File Management ── */
+{s:"File Management",c:"cg",
+ q:"When a user downloads a file from the internet, where does it save by default?",
+ o:["Desktop","Documents folder","Downloads folder","Pictures folder"],a:2,
+ ex:"Downloads = default location for all files downloaded from the internet."},
+
+{s:"File Management",c:"cg",
+ q:"What does compressing a file do?",
+ o:["Increases the file quality","Reduces the file size to take up less storage space","Makes the file read-only","Encrypts the file with a password"],a:1,
+ ex:"Compression = reduces file size \u2192 less storage + faster transfer."},
+
+{s:"File Management",c:"cg",
+ q:"Which compression format can macOS computers NOT handle natively?",
+ o:[".zip",".pdf",".zipx",".rar"],a:2,
+ ex:".zipx = archive format. macOS cannot open .zipx files without a third-party app like 7-Zip."},
+
+{s:"File Management",c:"cg",
+ q:"What is the maximum email attachment size that Gmail allows?",
+ o:["10 MB","25 MB","50 MB","100 MB"],a:1,
+ ex:"Gmail = 25 MB attachment limit. Files larger should be compressed or shared via Google Drive."},
+
+{s:"File Management \u2014 Ownership & Permissions",c:"cg",
+ q:"Who is considered the OWNER of a file?",
+ o:["The last person to edit it","The person who created it","The IT administrator","The person who saved a copy"],a:1,
+ ex:"Owner = the person who CREATED the file. Shown in file Properties > Details tab."},
+
+{s:"File Management \u2014 Ownership & Permissions",c:"cg",
+ q:"How can a macOS user view file ownership information?",
+ o:["Right-click > Properties","Command + I (Get Info)","System Preferences","Finder > View"],a:1,
+ ex:"Command + I = Get Info on macOS. Shows owner, size, permissions, and other details."},
+
+{s:"File Management \u2014 Ownership & Permissions",c:"cg",
+ q:"What is the key difference between a READ-ONLY file and a READ-WRITE file?",
+ o:["Read-only files cannot be opened","Read-write files can be modified; read-only files cannot","Read-only files are automatically encrypted","Read-write files cannot be shared"],a:1,
+ ex:"Read-write = can OPEN and MODIFY. Read-only = can OPEN but cannot MODIFY."},
+
+{s:"File Management \u2014 Ownership & Permissions",c:"cg",
+ q:"How does password protection differ from making a file read-only?",
+ o:["They are the same","Password-protected files cannot be VIEWED without the password; read-only can be opened","Read-only files cannot be opened either","Password protection is weaker than read-only"],a:1,
+ ex:"Key difference: Read-only = CAN be opened. Password = CANNOT even be opened without password."},
+
+/* ── Q39-44: IP Rights ── */
+{s:"Intellectual Property Rights",c:"ca",
+ q:"What happens if a user forgets the password they used to encrypt a Word document?",
+ o:["The password can be reset through Microsoft account","The file can be opened with a master password","The password cannot be recovered and the file remains permanently inaccessible","IT support can always recover the password"],a:2,
+ ex:"A lost password CANNOT be recovered. The file becomes permanently inaccessible."},
+
+{s:"Intellectual Property Rights",c:"ca",
+ q:"What is the purpose of the AutoRecover feature in Microsoft Word?",
+ o:["It automatically emails your document to a backup address","It saves the document periodically so work is not lost if the computer shuts down unexpectedly","It reverts the document to its original state","It creates a compressed backup of the file"],a:1,
+ ex:"AutoRecover = saves periodically. If power fails, the last auto-saved version can be recovered."},
+
+{s:"Intellectual Property Rights",c:"ca",
+ q:"Which type of intellectual property protection covers an author's book, music, or artwork?",
+ o:["Patent","Trademark","Copyright","Fair use"],a:2,
+ ex:"Copyright = creator's exclusive right to reproduce/distribute their original creative works."},
+
+{s:"Intellectual Property Rights",c:"ca",
+ q:"A company invents a new engine design and wants exclusive rights for 20 years. What should they obtain?",
+ o:["Copyright","Fair use license","Patent","Trademark"],a:2,
+ ex:"Patent = exclusive right to use/sell an INVENTION for a limited time period."},
+
+{s:"Intellectual Property Rights",c:"ca",
+ q:"A teacher photocopies a short poem for classroom education without paying royalties. This may be covered by:",
+ o:["Copyright infringement","Fair use","Public domain","Creative Commons NC"],a:1,
+ ex:"Fair use = limited use of copyrighted material for education, commentary, or criticism."},
+
+{s:"Intellectual Property Rights",c:"ca",
+ q:"A work's copyright expires after the author's death. What status does it then have?",
+ o:["It becomes trademarked","It enters the public domain","It becomes patented","It requires a Creative Commons license"],a:1,
+ ex:"Public domain = copyright expired. Work is free for anyone to use in any capacity."},
+
+/* ── Q45-50: File Formats + True/False mixed ── */
+{s:"File Formats",c:"cg",
+ q:"The most common file format for small images used on websites is:",
+ o:["PNG","TIFF","GIF","JPG"],a:3,
+ ex:"JPG = most common for web images and small prints. Small file size, widely supported."},
+
+{s:"File Formats",c:"cg",
+ q:"Which image format supports TRANSPARENCY (a transparent background)?",
+ o:["JPG","TIFF","PNG","BMP"],a:2,
+ ex:"PNG supports TRANSPARENCY. JPG does not. Essential for logos placed on different backgrounds."},
+
+{s:"File Formats",c:"cg",
+ q:"Which image format is best for a professional photographer printing a large 36x48 inch photo?",
+ o:["JPG","GIF","PNG","TIFF"],a:3,
+ ex:"TIFF = highest quality, no compression loss. Best for professional photography and large prints."},
+
+{s:"File Formats",c:"cg",
+ q:"Which file format contains UNFORMATTED plain text compatible with most text editors?",
+ o:["RTF","DOCX","PDF","TXT"],a:3,
+ ex:"TXT = plain text only. No formatting, images, or special characters. Works in virtually any editor."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: The Spot fix tool in photo editing corrects red-eye caused by camera flash.",
+ o:["True","False"],a:1,
+ ex:"FALSE. The Red-eye tool corrects red-eye. Spot fix corrects blemishes and skin imperfections."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: Trimming a video means splitting it into two separate clips.",
+ o:["True","False"],a:1,
+ ex:"FALSE. Trimming = keeping only a desired portion. Splitting cuts it into two separate clips."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: Track Changes is found under the Insert tab in Microsoft Word.",
+ o:["True","False"],a:1,
+ ex:"FALSE. Track Changes is found under the REVIEW tab in Microsoft Word."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: Compressing a file makes it larger and takes up more storage space.",
+ o:["True","False"],a:1,
+ ex:"FALSE. Compression REDUCES file size \u2014 less storage and faster transfer."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: A read-only file cannot be opened at all.",
+ o:["True","False"],a:1,
+ ex:"FALSE. A read-only file CAN be opened \u2014 it just cannot be modified and saved."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: Creative Commons Attribution (BY) requires giving credit to the original author.",
+ o:["True","False"],a:0,
+ ex:"TRUE. Attribution (BY) = you can use the work for any purpose AS LONG AS you credit the author."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: PNG supports transparency, making it ideal for logos with transparent backgrounds.",
+ o:["True","False"],a:0,
+ ex:"TRUE. PNG supports TRANSPARENCY. JPG does not support transparent backgrounds."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: AutoRecover saves the document periodically to prevent data loss.",
+ o:["True","False"],a:0,
+ ex:"TRUE. AutoRecover saves periodically. If power fails, the last auto-saved version can be recovered."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: The F and J keys have raised bumps to help users position their fingers.",
+ o:["True","False"],a:0,
+ ex:"TRUE. F and J have raised bumps. Left index finger on F, right index finger on J."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: A patent protects a brand name or logo used in commerce.",
+ o:["True","False"],a:1,
+ ex:"FALSE. TRADEMARK protects brand names and logos. Patent protects inventions."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: Ctrl+Z is the keyboard shortcut for Undo.",
+ o:["True","False"],a:0,
+ ex:"TRUE. Ctrl+Z = Undo. Ctrl+Y = Redo."},
+
+{s:"True / False \u2014 Key Concepts",c:"ct",
+ q:"True or False: macOS computers can open .zipx archive files natively without extra software.",
+ o:["True","False"],a:1,
+ ex:"FALSE. macOS cannot open .zipx files natively. A third-party app like 7-Zip is required."}
+];
+
+function startQuiz(){
+  cur=0;
+  ans=new Array(QQ.length).fill(null);
+  rev=new Array(QQ.length).fill(false);
+  document.getElementById('hscore').style.display='block';
+  shw('scr-quiz');renderQ();
+}
+
+function restartQuiz(){
+  shw('scr-start');
+  document.getElementById('hscore').style.display='none';
+}
+
+function shw(id){
+  ['scr-start','scr-quiz','scr-result'].forEach(function(s){
+    document.getElementById(s).classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function renderQ(){
+  var q=QQ[cur];
+  var tot=QQ.length;
+  var pct=Math.round((cur+1)/tot*100);
+  document.getElementById('qctr').textContent='Savol '+(cur+1)+' / '+tot;
+  document.getElementById('qpct').textContent=pct+'%';
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('qnum').textContent='SAVOL '+String(cur+1).padStart(2,'0');
+  document.getElementById('qtxt').textContent=q.q;
+  var chip=document.getElementById('secchip');
+  chip.textContent=q.s;
+  chip.className='chip '+q.c;
+  var cor=ans.filter(function(a,i){return a===QQ[i].a;}).length;
+  var wrg=ans.filter(function(a,i){return a!==null&&a!==QQ[i].a;}).length;
+  document.getElementById('mc').textContent='\u2713 '+cor;
+  document.getElementById('mw').textContent='\u2717 '+wrg;
+  document.getElementById('hsval').textContent=cor;
+  var html='';
+  q.o.forEach(function(opt,i){
+    var cls='ob';
+    var icon='';
+    if(rev[cur]){
+      cls+=' locked';
+      if(i===q.a){cls+=' correct';icon='<span class="oi">\u2713</span>';}
+      else if(i===ans[cur]){cls+=' wrong';icon='<span class="oi">\u2717</span>';}
+    } else {
+      if(ans[cur]===i) cls+=' selected';
+    }
+    var lbl=q.o.length===2?(['TRUE','FALSE'][i]):LTR[i];
+    html+='<button class="'+cls+'" onclick="selOpt('+i+')">'
+      +'<span class="ol">'+lbl+'</span>'
+      +'<span class="ot">'+opt+'</span>'
+      +icon+'</button>';
+  });
+  document.getElementById('opts').innerHTML=html;
+  var fb=document.getElementById('exbox');
+  if(rev[cur]){
+    var ok=ans[cur]===q.a;
+    fb.className='explain show '+(ok?'ec':'ew');
+    fb.innerHTML=(ok?'\u2713 <strong>To\u02bbg\u02bbri!</strong> ':'\u2717 <strong>Noto\u02bbg\u02bbri.</strong> ')+q.ex;
+  } else {
+    fb.className='explain';fb.textContent='';
+  }
+  var isLast=cur===tot-1;
+  document.getElementById('btn-next').innerHTML=isLast?'Natijani ko\u02bbring &rarr;':'Keyingi &rarr;';
+  document.getElementById('btn-prev').disabled=cur===0;
+}
+
+function selOpt(i){
+  if(rev[cur]) return;
+  ans[cur]=i;rev[cur]=true;renderQ();
+}
+
+function goNav(d){
+  if(d===1&&cur===QQ.length-1){finish();return;}
+  cur=Math.max(0,Math.min(QQ.length-1,cur+d));
+  renderQ();
+}
+
+function finish(){
+  var tot=QQ.length;
+  var cor=ans.filter(function(a,i){return a===QQ[i].a;}).length;
+  var wrg=tot-cor;
+  var pct=Math.round(cor/tot*100);
+  var s1=ans.slice(0,20).filter(function(a,i){return a===QQ[i].a;}).length;
+  var s2=ans.slice(20,40).filter(function(a,i){return a===QQ[i+20].a;}).length;
+  var s3=ans.slice(40,45).filter(function(a,i){return a===QQ[i+40].a;}).length;
+  var s4=ans.slice(45,57).filter(function(a,i){return a===QQ[i+45].a;}).length;
+  var emoji,grade,ltr,sub;
+  if(pct>=90){emoji='\ud83c\udfc6';grade='AJOYIB';ltr='A';sub='Mukammal natija!';}
+  else if(pct>=75){emoji='\ud83d\udc4d';grade='YAXSHI';ltr='B';sub='Juda yaxshi!';}
+  else if(pct>=60){emoji='\u2705';grade='QONIQARLI';ltr='C';sub='Yaxshi, lekin yana mashq qiling.';}
+  else{emoji='\ud83d\udcda';grade='YANA O\u02bbQING';ltr='D';sub='Material ustida ko\u02bbproq ishlash lozim.';}
+  document.getElementById('remoji').textContent=emoji;
+  document.getElementById('rgrade').textContent=grade;
+  document.getElementById('rbig').textContent=cor+'/'+tot;
+  document.getElementById('rsub').textContent=sub;
+  document.getElementById('rcor').textContent=cor;
+  document.getElementById('rwrg').textContent=wrg;
+  document.getElementById('rpct').textContent=pct+'%';
+  document.getElementById('rltr').textContent=ltr;
+  document.getElementById('ss1').textContent=s1+'/20';
+  document.getElementById('ss2').textContent=s2+'/20';
+  document.getElementById('ss3').textContent=s3+'/5';
+  document.getElementById('ss4').textContent=s4+'/12';
+  setTimeout(function(){
+    document.getElementById('sf1').style.width=Math.round(s1/20*100)+'%';
+    document.getElementById('sf2').style.width=Math.round(s2/20*100)+'%';
+    document.getElementById('sf3').style.width=Math.round(s3/5*100)+'%';
+    document.getElementById('sf4').style.width=Math.round(s4/12*100)+'%';
+  },300);
+  var rhtml='';var hasW=false;
+  QQ.forEach(function(q,i){
+    if(ans[i]!==q.a){
+      hasW=true;
+      var lbl=q.o.length===2?['TRUE','FALSE']:LTR;
+      var yo=ans[i]!==null?(lbl[ans[i]]+') '+q.o[ans[i]]):'Javob berilmadi';
+      rhtml+='<div class="ri">'
+        +'<div class="riq">'+(i+1)+'. '+q.q+'</div>'
+        +'<div class="riy">\u2717 Sizning javobingiz: '+yo+'</div>'
+        +'<div class="ric">\u2713 To\u02bbg\u02bbri: '+lbl[q.a]+') '+q.o[q.a]+'</div>'
+        +'<div class="riex">'+q.ex+'</div></div>';
+    }
+  });
+  if(!hasW) rhtml='<div class="acmsg">\ud83c\udf89 Barcha 50 ta savol to\u02bbg\u02bbri javoblandi! Mukammal!</div>';
+  document.getElementById('rvwarea').innerHTML=rhtml;
+  shw('scr-result');
+  document.getElementById('hscore').style.display='none';
+}
+</script>
+</body>
+</html>

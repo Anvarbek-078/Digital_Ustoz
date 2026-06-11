@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IC3 GS6 — Тест высокого уровня (50 вопросов)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111418;
+    --surface2: #181c22;
+    --border: #252b35;
+    --accent: #00e5ff;
+    --accent2: #ff4081;
+    --accent3: #69ff47;
+    --text: #e8edf5;
+    --text-muted: #6b7a8f;
+    --correct: #69ff47;
+    --wrong: #ff4444;
+    --unanswered: #ff9800;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.8s ease;
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 88px);
+    letter-spacing: 4px;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .header-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 16px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-val.accent { color: var(--accent); }
+  .stat-val.correct { color: var(--correct); }
+  .stat-val.wrong { color: var(--wrong); }
+  .stat-val.neutral { color: var(--text); }
+
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+    transition: border-color 0.3s;
+  }
+
+  .question-card.answered-correct { border-color: rgba(105,255,71,0.4); }
+  .question-card.answered-wrong { border-color: rgba(255,68,68,0.4); }
+
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .q-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 40px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  .q-domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .q-status-icon {
+    margin-left: auto;
+    font-size: 20px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  /* OPTIONS */
+  .options-wrap {
+    padding: 0 24px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    width: 100%;
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: rgba(0,229,255,0.06);
+    border-color: rgba(0,229,255,0.4);
+    color: var(--accent);
+  }
+
+  .option-letter {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 2px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .option-btn.correct {
+    background: rgba(105,255,71,0.1);
+    border-color: var(--correct);
+    color: var(--correct);
+  }
+
+  .option-btn.correct .option-letter {
+    background: var(--correct);
+    color: var(--bg);
+  }
+
+  .option-btn.wrong {
+    background: rgba(255,68,68,0.1);
+    border-color: var(--wrong);
+    color: var(--wrong);
+  }
+
+  .option-btn.wrong .option-letter {
+    background: var(--wrong);
+    color: #fff;
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  /* EXPLANATION */
+  .explanation {
+    margin: 0 24px 20px 80px;
+    padding: 12px 16px;
+    background: rgba(0,229,255,0.05);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 3px 3px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    display: none;
+    font-style: italic;
+  }
+
+  .explanation.visible { display: block; animation: fadeUp 0.3s ease; }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 32px 0 20px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .section-divider-line { flex: 1; height: 1px; background: var(--border); }
+
+  .section-divider-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+
+  /* SUBMIT BTN */
+  .submit-wrap {
+    text-align: center;
+    margin: 40px 0;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .submit-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 4px;
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    padding: 16px 60px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 0;
+  }
+
+  .submit-btn:hover::before { transform: translateX(0); }
+  .submit-btn:hover { color: var(--bg); }
+  .submit-btn span { position: relative; z-index: 1; }
+
+  /* RESULTS PANEL */
+  .results-panel {
+    display: none;
+    animation: fadeDown 0.7s ease;
+    margin-top: 16px;
+  }
+
+  .results-panel.visible { display: block; }
+
+  .result-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 48px;
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(0,229,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .result-score-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .result-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 15vw, 140px);
+    letter-spacing: 6px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .result-grade {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+
+  .result-msg {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .result-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .breakdown-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .breakdown-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .breakdown-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .domain-results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .domain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 20px;
+  }
+
+  .domain-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .domain-bar-wrap { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
+  .domain-bar { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1s ease; }
+
+  .domain-score-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .retry-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 4px;
+    background: var(--accent2);
+    color: #fff;
+    border: none;
+    padding: 14px 50px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  .retry-btn:hover { opacity: 0.85; }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .options-wrap { padding: 0 16px 16px 16px; }
+    .explanation { margin: 0 16px 16px 16px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .domain-results { grid-template-columns: 1fr; }
+    .result-breakdown { grid-template-columns: 1fr; }
+    .q-number { font-size: 22px; }
+    .question-header { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <div class="header-badge">IC3 GS6 Certification</div>
+    <h1>QUIZ TEST</h1>
+    <p class="header-sub">Level 1 · Домены 1, 2, 3, 6 · Высокий уровень · 50 вопросов</p>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-val accent" id="stat-answered">0</div>
+      <div class="stat-label">Отвечено</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val neutral" id="stat-total">50</div>
+      <div class="stat-label">Всего</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val correct" id="stat-correct">0</div>
+      <div class="stat-label">Правильно</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val wrong" id="stat-wrong">0</div>
+      <div class="stat-label">Неверно</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-header">
+      <span>Прогресс</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div id="quiz-body"></div>
+
+  <div class="submit-wrap">
+    <button class="submit-btn" onclick="submitQuiz()"><span>Завершить тест</span></button>
+  </div>
+
+  <div class="results-panel" id="results-panel">
+    <div class="result-hero">
+      <div class="result-score-label">Ваш результат</div>
+      <div class="result-score" id="res-score" style="color: var(--accent)">0%</div>
+      <div class="result-grade" id="res-grade"></div>
+      <div class="result-msg" id="res-msg"></div>
+    </div>
+
+    <div class="result-breakdown">
+      <div class="breakdown-card">
+        <div class="breakdown-val" style="color:var(--correct)" id="res-correct">0</div>
+        <div class="breakdown-label">Правильных</div>
+      </div>
+      <div class="breakdown-card">
+        <div class="breakdown-val" style="color:var(--wrong)" id="res-wrong">0</div>
+        <div class="breakdown-label">Неверных</div>
+      </div>
+      <div class="breakdown-card">
+        <div class="breakdown-val" style="color:var(--unanswered)" id="res-skip">0</div>
+        <div class="breakdown-label">Пропущено</div>
+      </div>
+    </div>
+
+    <div class="domain-results">
+      <div class="domain-card">
+        <div class="domain-title">Domain 1 — Технологии</div>
+        <div class="domain-bar-wrap"><div class="domain-bar" id="bar-d1" style="width:0%"></div></div>
+        <div class="domain-score-text" id="text-d1">0 / 15</div>
+      </div>
+      <div class="domain-card">
+        <div class="domain-title">Domain 2 — Цифровое гражданство</div>
+        <div class="domain-bar-wrap"><div class="domain-bar" id="bar-d2" style="width:0%"></div></div>
+        <div class="domain-score-text" id="text-d2">0 / 15</div>
+      </div>
+      <div class="domain-card">
+        <div class="domain-title">Domain 3 — Управление информацией</div>
+        <div class="domain-bar-wrap"><div class="domain-bar" id="bar-d3" style="width:0%"></div></div>
+        <div class="domain-score-text" id="text-d3">0 / 10</div>
+      </div>
+      <div class="domain-card">
+        <div class="domain-title">Domain 6 — Сотрудничество</div>
+        <div class="domain-bar-wrap"><div class="domain-bar" id="bar-d6" style="width:0%"></div></div>
+        <div class="domain-score-text" id="text-d6">0 / 10</div>
+      </div>
+    </div>
+
+    <div style="text-align:center">
+      <button class="retry-btn" onclick="retryQuiz()">↺ Пройти заново</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  // ======= DOMAIN 1 (15 вопросов) =======
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Какой компонент компьютера называется «мозгом» и выполняет все вычисления?",
+    options: ["RAM (оперативная память)", "GPU (графический процессор)", "CPU (центральный процессор)", "HDD (жёсткий диск)"],
+    answer: 2,
+    explanation: "CPU (Central Processing Unit) — центральный процессор — является «мозгом» компьютера, отвечающим за обработку всех инструкций и вычислений."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Чем принципиально отличается RAM от HDD/SSD с точки зрения хранения данных?",
+    options: ["RAM быстрее читает данные, чем HDD", "RAM хранит данные временно и очищается при выключении, HDD — постоянно", "RAM имеет больший объём, чем SSD", "RAM используется только для видеокарты"],
+    answer: 1,
+    explanation: "RAM — оперативная память — хранит данные ВРЕМЕННО: при выключении компьютера все данные RAM исчезают. HDD/SSD хранят данные ПОСТОЯННО."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Пользователь подключает принтер к компьютеру. Принтер является устройством:",
+    options: ["Ввода (Input)", "Ввода и вывода одновременно", "Вывода (Output)", "Хранения данных"],
+    answer: 2,
+    explanation: "Принтер — устройство ВЫВОДА: он получает данные от компьютера и выводит результат (печатает). OUTPUT = из компьютера к пользователю."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Какая операционная система разработана на основе открытого исходного кода и используется преимущественно на серверах?",
+    options: ["Windows 11", "macOS Ventura", "Linux", "Chrome OS"],
+    answer: 2,
+    explanation: "Linux — операционная система с открытым исходным кодом (open source), бесплатная, широко используемая на серверах и профессиональных рабочих станциях."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Порт HDMI используется для:",
+    options: ["Передачи данных на USB-носитель", "Подключения клавиатуры и мыши", "Передачи видео и аудио высокой чёткости на монитор или телевизор", "Подключения к интернету через кабель"],
+    answer: 2,
+    explanation: "HDMI (High-Definition Multimedia Interface) предназначен для передачи видео (1080p, 4K) и аудио на мониторы, телевизоры и проекторы."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Сканер относится к какому типу устройств?",
+    options: ["Вывода", "Хранения", "Ввода", "Сетевого подключения"],
+    answer: 2,
+    explanation: "Сканер — устройство ВВОДА: он считывает (сканирует) бумажный документ и передаёт его цифровую копию в компьютер."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Что должен сделать пользователь в ПЕРВУЮ очередь при любой технической проблеме с компьютером?",
+    options: ["Переустановить операционную систему", "Перезагрузить устройство", "Обратиться в техническую поддержку", "Скачать драйверы из интернета"],
+    answer: 1,
+    explanation: "«Золотое правило» устранения неполадок: всегда сначала ПЕРЕЗАГРУЗИТЕ устройство. Это решает около 80% распространённых проблем мгновенно."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Какой тип внутреннего хранилища быстрее — HDD или SSD?",
+    options: ["HDD, так как имеет больший объём", "Оба имеют одинаковую скорость", "SSD, так как не имеет движущихся механических частей", "HDD, так как старее и надёжнее"],
+    answer: 2,
+    explanation: "SSD (Solid State Drive) — твердотельный накопитель — значительно быстрее HDD (Hard Disk Drive), поскольку не имеет движущихся частей. Данные считываются и записываются электронным способом."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Какой порт обеспечивает проводное подключение к интернету?",
+    options: ["USB-A", "HDMI", "DisplayPort", "Ethernet (RJ-45)"],
+    answer: 3,
+    explanation: "Порт Ethernet (RJ-45) используется для проводного интернет-подключения и обеспечивает скорость до 1 Гбит/с через роутер или модем."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Файл с расширением .xlsx открывается в какой программе?",
+    options: ["Microsoft Word", "Microsoft PowerPoint", "Microsoft Excel", "Adobe Acrobat"],
+    answer: 2,
+    explanation: ".xlsx — формат файла таблицы Microsoft Excel. Word использует .docx, PowerPoint — .pptx, Adobe Acrobat — .pdf."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Какой компонент компьютера соединяет все остальные компоненты вместе?",
+    options: ["CPU", "RAM", "GPU", "Материнская плата"],
+    answer: 3,
+    explanation: "Материнская плата (Motherboard) — основная схемная плата компьютера, которая соединяет CPU, RAM, GPU, накопители и другие компоненты."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Компьютер зависает и не реагирует. Какой следующий правильный шаг после перезагрузки?",
+    options: ["Немедленно купить новый компьютер", "Проверить все кабельные соединения и обновить ПО", "Удалить все файлы с рабочего стола", "Переустановить Windows без резервного копирования"],
+    answer: 1,
+    explanation: "По пошаговому протоколу: после перезагрузки — проверить кабели, затем обновить ПО и драйверы. Только потом обращаться в поддержку."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Что такое IoT-устройство?",
+    options: ["Компьютер без операционной системы", "Устройство хранения данных в облаке", "Умное устройство, подключённое к интернету", "Устройство только для печати"],
+    answer: 2,
+    explanation: "IoT (Internet of Things — Интернет вещей) — это умные устройства, подключённые к интернету: Smart TV, умные часы, умные термостаты и т.д."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Пользователь хочет скопировать файл. Какая комбинация клавиш используется?",
+    options: ["Ctrl+X", "Ctrl+Z", "Ctrl+V", "Ctrl+C"],
+    answer: 3,
+    explanation: "Ctrl+C — копировать. Ctrl+X — вырезать. Ctrl+V — вставить. Ctrl+Z — отменить. Для копирования файла нажмите Ctrl+C."
+  },
+  {
+    domain: "D1", domainLabel: "Домен 1 · Технологические основы",
+    text: "Какая функция операционной системы позволяет запускать несколько программ одновременно?",
+    options: ["Управление файлами", "Многозадачность", "Управление паролями", "Графический интерфейс"],
+    answer: 1,
+    explanation: "Многозадачность (Multitasking) — функция ОС, позволяющая запускать несколько программ одновременно, распределяя ресурсы процессора между ними."
+  },
+
+  // ======= DOMAIN 2 (15 вопросов) =======
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Что такое PII (Personally Identifiable Information)?",
+    options: ["Публичная информация, доступная всем в интернете", "Любая информация, позволяющая уникально идентифицировать конкретного человека", "Данные о посещённых веб-сайтах", "Технические характеристики компьютера"],
+    answer: 1,
+    explanation: "PII (Персональные идентификационные данные) — любая информация, позволяющая идентифицировать, найти или связаться с конкретным человеком: SSN, адрес, банковские данные, паспорт."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Для онлайн-банкинга пользователь должен использовать сайт с адресом:",
+    options: ["http://bank.com (быстрее загружается)", "https://bank.com (зашифрованное соединение)", "Оба варианта одинаково безопасны", "ftp://bank.com (надёжный протокол)"],
+    answer: 1,
+    explanation: "HTTPS (HyperText Transfer Protocol Secure) — безопасный протокол, шифрующий передаваемые данные. HTTP — незашифрованный. При вводе финансовых данных HTTPS ОБЯЗАТЕЛЕН."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Пользователь удалил компрометирующий пост из социальных сетей. Что это означает с точки зрения цифрового постоянства?",
+    options: ["Пост полностью удалён и недоступен никому", "Другие могли сделать скриншот; пост может быть в архивах и кешах", "Пост удалён с серверов социальной сети навсегда", "Только администраторы могут видеть удалённый пост"],
+    answer: 1,
+    explanation: "Цифровое постоянство: даже удалённый контент может сохраняться в скриншотах, кешах поисковиков, веб-архивах и у других пользователей."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Какую минимальную длину пароля рекомендует IC3 GS6?",
+    options: ["6–8 символов", "8–10 символов", "12–16 символов", "4–6 символов"],
+    answer: 2,
+    explanation: "IC3 GS6 рекомендует пароли длиной не менее 12–16 символов с использованием заглавных букв, строчных букв, цифр и специальных символов."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Что такое VPN и какова его основная функция?",
+    options: ["Антивирусная программа для удаления вредоносных файлов", "Виртуальная частная сеть, создающая зашифрованный туннель для интернет-трафика", "Программа для управления паролями", "Браузер с режимом инкогнито"],
+    answer: 1,
+    explanation: "VPN (Virtual Private Network) создаёт зашифрованное соединение между пользователем и интернетом, скрывая активность от провайдеров и хакеров."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Студент копирует эссе из интернета и сдаёт его как своё. Это называется:",
+    options: ["Добросовестное использование (Fair Use)", "Цифровое сотрудничество", "Плагиат", "Анонимность"],
+    answer: 2,
+    explanation: "Плагиат — использование чужой работы и представление её как своей без указания авторства. Это неэтично и в учебных заведениях влечёт серьёзные последствия."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Чем режим инкогнито (приватный браузер) ОТЛИЧАЕТСЯ от VPN?",
+    options: ["Инкогнито скрывает IP-адрес, VPN — нет", "Инкогнито только предотвращает локальное сохранение данных браузером; VPN скрывает IP и шифрует трафик", "Инкогнито и VPN делают одно и то же", "VPN только предотвращает локальное сохранение данных"],
+    answer: 1,
+    explanation: "Инкогнито предотвращает только ЛОКАЛЬНОЕ сохранение истории браузера. VPN создаёт зашифрованный туннель и скрывает IP-адрес — обеспечивает настоящую анонимность."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Загрузка пиратского фильма из интернета является:",
+    options: ["Неэтичным, но не незаконным действием", "Этичным, если фильм старый", "Незаконным действием, нарушающим авторское право", "Добросовестным использованием для образовательных целей"],
+    answer: 2,
+    explanation: "Пиратство — незаконное копирование и загрузка защищённого авторским правом контента (фильмов, музыки, ПО) без оплаты. Это уголовно наказуемое действие."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Почему использование публичного Wi-Fi для банковских операций опасно?",
+    options: ["Публичный Wi-Fi медленнее домашнего", "Публичный Wi-Fi не зашифрован, данные может перехватить любой в сети", "Банки блокируют соединения через публичный Wi-Fi", "Публичный Wi-Fi не поддерживает HTTPS"],
+    answer: 1,
+    explanation: "Публичные Wi-Fi сети не зашифрованы. Злоумышленник, подключённый к той же сети, может перехватить (прослушать) передаваемые данные, включая логины и пароли."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Что такое двухфакторная аутентификация (2FA)?",
+    options: ["Использование двух разных браузеров для входа", "Использование двух паролей для одного аккаунта", "Дополнительный шаг верификации помимо пароля (код на телефон, биометрия)", "Вход с двух разных устройств одновременно"],
+    answer: 2,
+    explanation: "2FA (двухфакторная аутентификация) требует второй шаг верификации: после пароля — код на телефон, приложение-аутентификатор или биометрические данные."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Перед публикацией контента онлайн пользователю следует спросить себя:",
+    options: ["«Получу ли я много лайков за этот пост?»", "«Что будет, если это увидит мой работодатель, учитель или семья?»", "«Быстро ли это загрузится?»", "«Нравится ли мне этот пост?»"],
+    answer: 1,
+    explanation: "«Золотое правило» цифровой репутации: если вы не хотите, чтобы пост увидел работодатель, учитель или родственники — НЕ ПУБЛИКУЙТЕ его."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Что такое биометрические данные в контексте PII?",
+    options: ["Данные о посещённых сайтах", "Данные о покупках в интернете", "Отпечатки пальцев, распознавание лица, сканирование сетчатки", "IP-адрес и имя пользователя"],
+    answer: 2,
+    explanation: "Биометрические данные — уникальные физиологические характеристики человека: отпечатки пальцев, распознавание лица, сканирование сетчатки глаза. Относятся к категории PII."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Какое поведение является ЭТИЧНЫМ при использовании интернета?",
+    options: ["Распространение слухов о коллеге в социальных сетях", "Использование грубых выражений в онлайн-дискуссиях", "Цитирование используемых источников при написании работы", "Притворяться другим человеком в чате"],
+    answer: 2,
+    explanation: "Цитирование источников — этичное поведение, демонстрирующее академическую честность и уважение к авторам. Остальные варианты — неэтичны или незаконны."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Пользователь получает электронное письмо якобы от банка с просьбой срочно перейти по ссылке и ввести данные карты. Это пример:",
+    options: ["Законного банковского уведомления", "Добросовестного маркетинга", "Фишинговой атаки", "Двухфакторной аутентификации"],
+    answer: 2,
+    explanation: "Фишинг — мошенническое письмо, имитирующее легитимную организацию (банк, Google и т.д.) с целью кражи учётных данных или финансовой информации."
+  },
+  {
+    domain: "D2", domainLabel: "Домен 2 · Цифровое гражданство",
+    text: "Какой облачный сервис предоставляет наибольший объём бесплатного хранилища из перечисленных?",
+    options: ["iCloud — 5 GB", "OneDrive — 5 GB", "Dropbox — 2 GB", "Google Drive — 15 GB"],
+    answer: 3,
+    explanation: "Google Drive предоставляет 15 GB бесплатного хранилища. iCloud и OneDrive дают по 5 GB, Dropbox — только 2 GB."
+  },
+
+  // ======= DOMAIN 3 (10 вопросов) =======
+  {
+    domain: "D3", domainLabel: "Домен 3 · Управление информацией",
+    text: "Какой оператор поиска Google используется для поиска ТОЧНОЙ фразы?",
+    options: ["Скобки: (точная фраза)", "Кавычки: \"точная фраза\"", "Звёздочка: *точная фраза*", "Решётка: #точная фраза"],
+    answer: 1,
+    explanation: "Кавычки вокруг фразы указывают поисковику искать ТОЧНОЕ совпадение. Например, \"Battle of the Bulge\" вернёт только страницы с этой точной фразой."
+  },
+  {
+    domain: "D3", domainLabel: "Домен 3 · Управление информацией",
+    text: "Пользователь ищет статьи об «Apple», но получает результаты о смартфонах iPhone. Какой оператор поможет исключить iPhone?",
+    options: ["Apple AND iPhone", "Apple OR iPhone", "Apple +iPhone", "Apple -iPhone"],
+    answer: 3,
+    explanation: "Оператор минус (-) исключает слово из результатов. «Apple -iPhone» вернёт страницы о яблоке (фрукт), исключив результаты о продуктах Apple Inc."
+  },
+  {
+    domain: "D3", domainLabel: "Домен 3 · Управление информацией",
+    text: "Какая комбинация клавиш открывает панель «Найти» в Microsoft Word?",
+    options: ["Ctrl+H", "Ctrl+F", "Ctrl+G", "Ctrl+S"],
+    answer: 1,
+    explanation: "Ctrl+F открывает Навигационную панель / функцию поиска в Microsoft Word. Ctrl+H — найти и ЗАМЕНИТЬ. Ctrl+S — сохранить."
+  },
+  {
+    domain: "D3", domainLabel: "Домен 3 · Управление информацией",
+    text: "В чём ОСНОВНОЕ различие между Ctrl+F в браузере и поисковой системой (Google)?",
+    options: ["Ctrl+F ищет на всех сайтах одновременно, Google — только на одном", "Ctrl+F ищет только на текущей открытой странице, Google — по всему интернету", "Google работает без интернета, Ctrl+F — только с интернетом", "Они делают одно и то же, но Ctrl+F быстрее"],
+    answer: 1,
+    explanation: "Ctrl+F в браузере ищет ТОЛЬКО на текущей открытой странице. Google (поисковая система) ищет по всему интернету для нахождения нужных страниц."
+  },
+  {
+    domain: "D3", domainLabel: "Домен 3 · Управление информацией",
+    text: "Какая поисковая система имеет наибольшую долю рынка (~92%)?",
+    options: ["Bing", "Yahoo", "DuckDuckGo", "Google"],
+    answer: 3,
+    explanation: "Google занимает около 92% мирового рынка поисковых систем. Bing — около 3%, Yahoo — около 1%, DuckDuckGo — около 0.6%."
+  },
+  {
+    domain: "D3", domainLabel: "Домен 3 · Управление информацией",
+    text: "Что такое «Общественное достояние» (Public Domain) в контексте авторского права?",
+    options: ["Контент, доступный только государственным организациям", "Творческие произведения, на которые авторское право истекло или никогда не существовало — можно использовать свободно", "Контент, опубликованный в социальных сетях", "Бесплатный контент на коммерческих сайтах"],
+    answer: 1,
+    explanation: "Public Domain — произведения, права ИС на которые истекли, были переданы или не существовали. Любой может использовать, изменять и распространять их без разрешения."
+  },
+  {
+    domain: "D3", domainLabel: "Домен 3 · Управление информацией",
+    text: "Студент нашёл нужную информацию. Что он должен обязательно зафиксировать для правильного цитирования источника?",
+    options: ["Только URL сайта", "Только заголовок страницы", "Имя автора, название, URL, дату публикации и дату обращения", "Только имя автора и дату"],
+    answer: 2,
+    explanation: "Для правильного цитирования необходимы: имя автора, название страницы/статьи, название сайта, URL, дата публикации (или обновления) и дата обращения."
+  },
+  {
+    domain: "D3", domainLabel: "Домен 3 · Управление информацией",
+    text: "Что означает оператор поиска 'site:' (например, site:nasa.gov moon)?",
+    options: ["Исключить сайт из результатов", "Искать только внутри указанного сайта", "Найти похожие сайты", "Искать только изображения на сайте"],
+    answer: 1,
+    explanation: "Оператор site: ограничивает поиск конкретным сайтом. Например, site:nasa.gov moon вернёт только страницы с сайта NASA, содержащие слово 'moon'."
+  },
+  {
+    domain: "D3", domainLabel: "Домен 3 · Управление информацией",
+    text: "Почему поисковая система DuckDuckGo выделяется на фоне конкурентов?",
+    options: ["Она имеет самую большую базу данных страниц", "Она разработана Microsoft и интегрирована с Office", "Она не отслеживает пользователей и не хранит данные поиска (конфиденциальность)", "Она работает только для научных исследований"],
+    answer: 2,
+    explanation: "DuckDuckGo специализируется на конфиденциальности: не отслеживает пользователей, не сохраняет историю поиска и не создаёт профили для рекламы."
+  },
+  {
+    domain: "D3", domainLabel: "Домен 3 · Управление информацией",
+    text: "Студент хочет заменить слово «colour» на «color» по всему 30-страничному документу Word. Какой инструмент использовать?",
+    options: ["Ctrl+F (Найти) → вручную заменять каждое слово", "Ctrl+H (Найти и заменить) → автоматически заменить все", "Ctrl+Z → отменить написание", "Вручную перечитать весь документ"],
+    answer: 1,
+    explanation: "Ctrl+H открывает «Найти и заменить» в Word. Введите 'colour' в поле «Найти», 'color' в поле «Заменить», нажмите «Заменить все» — быстро и точно."
+  },
+
+  // ======= DOMAIN 6 (10 вопросов) =======
+  {
+    domain: "D6", domainLabel: "Домен 6 · Сотрудничество",
+    text: "Что такое синхронная коммуникация? Приведите пример.",
+    options: ["Коммуникация, при которой ответ даётся позже (например, электронная почта)", "Коммуникация в реальном времени, где участники отвечают немедленно (например, видеозвонок)", "Любое текстовое сообщение", "Коммуникация только через официальные каналы"],
+    answer: 1,
+    explanation: "Синхронная коммуникация происходит в РЕАЛЬНОМ ВРЕМЕНИ: видеоконференция, телефонный звонок, мгновенные сообщения. Все участники активны одновременно."
+  },
+  {
+    domain: "D6", domainLabel: "Домен 6 · Сотрудничество",
+    text: "Электронная почта является примером какого вида коммуникации?",
+    options: ["Синхронной, так как получатель видит письмо сразу", "Асинхронной, так как ответ не требуется немедленно", "Синхронно-асинхронной гибридной", "Это не является коммуникацией"],
+    answer: 1,
+    explanation: "Email — асинхронная коммуникация: отправитель пишет письмо, получатель может ответить позже. Немедленный ответ не требуется."
+  },
+  {
+    domain: "D6", domainLabel: "Домен 6 · Сотрудничество",
+    text: "Что делает функция «Track Changes» в Microsoft Word?",
+    options: ["Автоматически исправляет грамматические ошибки", "Отслеживает и отображает все изменения в документе, позволяя автору принять или отклонить их", "Сохраняет документ на OneDrive автоматически", "Сравнивает два отдельных файла"],
+    answer: 1,
+    explanation: "Track Changes отслеживает все изменения (вставки, удаления, форматирование) в документе. Автор может увидеть каждое изменение и решить: принять или отклонить."
+  },
+  {
+    domain: "D6", domainLabel: "Домен 6 · Сотрудничество",
+    text: "Два коллеги независимо редактировали один документ Word. Какой инструмент объединит их изменения?",
+    options: ["Track Changes", "Compare", "Combine", "Comments"],
+    answer: 2,
+    explanation: "Combine (Объединить): Review → Сравнить → Объединить — объединяет изменения от НЕСКОЛЬКИХ авторов в один документ. Compare — для сравнения двух версий одного файла."
+  },
+  {
+    domain: "D6", domainLabel: "Домен 6 · Сотрудничество",
+    text: "Какое из следующих сообщений НЕ соответствует правилам письменного цифрового этикета?",
+    options: ["'The company picnic is tomorrow. Bring your own blanket.'", "'All employees should arrive by 8 a.m.'", "'YOUR REPORT WAS LATE AGAIN!!! PLZ FIX ASAP!!!'", "'Please submit the report by noon on Friday.'"],
+    answer: 2,
+    explanation: "Использование ЗАГЛАВНЫХ БУКВ в digital-коммуникации воспринимается как КРИК. 'PLZ' — интернет-сленг (textspeak), неуместный в профессиональной переписке."
+  },
+  {
+    domain: "D6", domainLabel: "Домен 6 · Сотрудничество",
+    text: "Сотрудник хочет добавить замечание к тексту коллеги в Word, не изменяя сам текст. Какой инструмент использовать?",
+    options: ["Track Changes", "Compare", "Combine", "Comments (Комментарии)"],
+    answer: 3,
+    explanation: "Comments (Комментарии) — позволяет добавлять пометки и предложения к тексту, НЕ изменяя его содержание. Автор видит комментарий и сам решает, что делать."
+  },
+  {
+    domain: "D6", domainLabel: "Домен 6 · Сотрудничество",
+    text: "Что означает сохранение документа на OneDrive для совместной работы?",
+    options: ["Только один пользователь может редактировать документ одновременно", "Несколько пользователей могут работать над документом одновременно в реальном времени", "Документ доступен только в режиме чтения для других пользователей", "Документ автоматически блокируется при открытии"],
+    answer: 1,
+    explanation: "OneDrive (и Google Drive) позволяют нескольким пользователям работать над ОДНИМ документом одновременно в реальном времени — изменения каждого видны мгновенно."
+  },
+  {
+    domain: "D6", domainLabel: "Домен 6 · Сотрудничество",
+    text: "Во время видеоконференции участник должен:",
+    options: ["Смотреть на экран участников, а не на камеру", "Смотреть прямо в камеру для поддержания зрительного контакта", "Держать микрофон всегда включённым для быстрого ответа", "Работать над другими задачами для эффективности"],
+    answer: 1,
+    explanation: "Во время видеозвонка нужно смотреть прямо В КАМЕРУ — это создаёт иллюзию зрительного контакта для собеседников. Работа в параллельных задачах неуважительна."
+  },
+  {
+    domain: "D6", domainLabel: "Домен 6 · Сотрудничество",
+    text: "Преимущество цифрового сотрудничества перед традиционными встречами:",
+    options: ["Требует физического присутствия всех участников", "Позволяет встречаться удалённо, экономя время и деньги на командировки", "Работает только в одном часовом поясе", "Требует специального дорогостоящего оборудования"],
+    answer: 1,
+    explanation: "Цифровое сотрудничество позволяет встречаться из любой точки мира без командировок, экономя время и деньги, обмениваться документами в реальном времени."
+  },
+  {
+    domain: "D6", domainLabel: "Домен 6 · Сотрудничество",
+    text: "Кто несёт ОКОНЧАТЕЛЬНУЮ ответственность за принятие или отклонение изменений в Track Changes?",
+    options: ["Любой рецензент, открывший документ", "Автор (владелец) документа", "Системный администратор компании", "Последний пользователь, редактировавший файл"],
+    answer: 1,
+    explanation: "Автор документа несёт окончательную ответственность за принятие (Accept) или отклонение (Reject) изменений, предложенных рецензентами через Track Changes."
+  }
+];
+
+// State
+const state = {
+  answers: new Array(questions.length).fill(null),
+  answered: 0,
+  correct: 0
+};
+
+function buildQuiz() {
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = '';
+
+  const domains = {
+    D1: { label: "Домен 1 — Технологические основы", indices: [] },
+    D2: { label: "Домен 2 — Цифровое гражданство", indices: [] },
+    D3: { label: "Домен 3 — Управление информацией", indices: [] },
+    D6: { label: "Домен 6 — Сотрудничество", indices: [] }
+  };
+
+  questions.forEach((q, i) => domains[q.domain].indices.push(i));
+
+  let globalIndex = 0;
+
+  for (const [domainKey, domainData] of Object.entries(domains)) {
+    if (domainData.indices.length === 0) continue;
+
+    // Section divider
+    const div = document.createElement('div');
+    div.className = 'section-divider';
+    div.style.animationDelay = `${globalIndex * 0.01}s`;
+    div.innerHTML = `<div class="section-divider-line"></div>
+      <div class="section-divider-label">${domainData.label}</div>
+      <div class="section-divider-line"></div>`;
+    body.appendChild(div);
+
+    domainData.indices.forEach(qIdx => {
+      const q = questions[qIdx];
+      const card = createCard(q, qIdx);
+      card.style.animationDelay = `${globalIndex * 0.04}s`;
+      body.appendChild(card);
+      globalIndex++;
+    });
+  }
+}
+
+function createCard(q, idx) {
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  card.id = `card-${idx}`;
+
+  const letters = ['A', 'B', 'C', 'D'];
+
+  card.innerHTML = `
+    <div class="question-header">
+      <div class="q-number">${String(idx + 1).padStart(2, '0')}</div>
+      <div style="flex:1">
+        <div class="q-domain">${q.domainLabel}</div>
+        <div class="q-text">${q.text}</div>
+      </div>
+      <div class="q-status-icon" id="icon-${idx}">○</div>
+    </div>
+    <div class="options-wrap" id="opts-${idx}">
+      ${q.options.map((opt, oi) => `
+        <button class="option-btn" id="opt-${idx}-${oi}" onclick="selectAnswer(${idx}, ${oi})">
+          <span class="option-letter">${letters[oi]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="explanation" id="exp-${idx}">${q.explanation}</div>
+  `;
+
+  return card;
+}
+
+function selectAnswer(qIdx, optIdx) {
+  if (state.answers[qIdx] !== null) return; // Already answered
+
+  const q = questions[qIdx];
+  const wasAnswered = state.answers[qIdx] !== null;
+
+  state.answers[qIdx] = optIdx;
+  state.answered++;
+
+  const isCorrect = optIdx === q.answer;
+  if (isCorrect) state.correct++;
+
+  // Style buttons
+  const opts = document.querySelectorAll(`#opts-${qIdx} .option-btn`);
+  opts.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === optIdx && !isCorrect) btn.classList.add('wrong');
+  });
+
+  // Card border
+  const card = document.getElementById(`card-${qIdx}`);
+  card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  // Status icon
+  const icon = document.getElementById(`icon-${qIdx}`);
+  icon.textContent = isCorrect ? '✓' : '✗';
+  icon.style.color = isCorrect ? 'var(--correct)' : 'var(--wrong)';
+
+  // Show explanation
+  document.getElementById(`exp-${qIdx}`).classList.add('visible');
+
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('stat-answered').textContent = state.answered;
+  document.getElementById('stat-correct').textContent = state.correct;
+  document.getElementById('stat-wrong').textContent = state.answered - state.correct;
+
+  const pct = Math.round((state.answered / questions.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function submitQuiz() {
+  const unanswered = questions.length - state.answered;
+  if (unanswered > 0) {
+    const proceed = confirm(`Вы ответили на ${state.answered} из ${questions.length} вопросов.\nПропущено: ${unanswered} вопросов.\n\nЗавершить тест?`);
+    if (!proceed) return;
+  }
+
+  // Mark unanswered
+  questions.forEach((q, idx) => {
+    if (state.answers[idx] === null) {
+      const opts = document.querySelectorAll(`#opts-${idx} .option-btn`);
+      opts.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.answer) btn.classList.add('correct');
+      });
+      document.getElementById(`exp-${idx}`).classList.add('visible');
+      const icon = document.getElementById(`icon-${idx}`);
+      icon.textContent = '–';
+      icon.style.color = 'var(--unanswered)';
+    }
+  });
+
+  showResults();
+}
+
+function showResults() {
+  const total = questions.length;
+  const correct = state.correct;
+  const wrong = state.answered - correct;
+  const skip = total - state.answered;
+  const pct = Math.round((correct / total) * 100);
+
+  // Score color
+  const scoreEl = document.getElementById('res-score');
+  scoreEl.textContent = pct + '%';
+  if (pct >= 85) scoreEl.style.color = 'var(--correct)';
+  else if (pct >= 70) scoreEl.style.color = 'var(--accent)';
+  else scoreEl.style.color = 'var(--wrong)';
+
+  // Grade
+  let grade, msg;
+  if (pct >= 90) {
+    grade = 'ОТЛИЧНО — IC3 READY!';
+    msg = 'Превосходный результат! Вы полностью готовы к экзамену IC3 GS6 Level 1.';
+  } else if (pct >= 80) {
+    grade = 'ХОРОШО — ПОЧТИ ГОТОВ';
+    msg = 'Отличный результат! Повторите слабые темы и вы будете полностью готовы.';
+  } else if (pct >= 70) {
+    grade = 'УДОВЛЕТВОРИТЕЛЬНО';
+    msg = 'Неплохо, но есть над чем работать. Изучите темы из неверных ответов.';
+  } else if (pct >= 60) {
+    grade = 'НУЖНО БОЛЬШЕ ПРАКТИКИ';
+    msg = 'Рекомендуем ещё раз пройти учебные материалы по всем доменам.';
+  } else {
+    grade = 'ТРЕБУЕТСЯ СЕРЬЁЗНОЕ ИЗУЧЕНИЕ';
+    msg = 'Вернитесь к учебным пособиям IC3 GS6. Изучите все четыре домена.';
+  }
+
+  document.getElementById('res-grade').textContent = grade;
+  document.getElementById('res-msg').textContent = msg;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-skip').textContent = skip;
+
+  // Domain breakdown
+  const domainStats = { D1: {t:15,c:0}, D2: {t:15,c:0}, D3: {t:10,c:0}, D6: {t:10,c:0} };
+  questions.forEach((q, i) => {
+    if (state.answers[i] === q.answer) domainStats[q.domain].c++;
+  });
+
+  [['D1','d1',15],['D2','d2',15],['D3','d3',10],['D6','d6',10]].forEach(([dk, id, tot]) => {
+    const c = domainStats[dk].c;
+    const p = Math.round((c / tot) * 100);
+    setTimeout(() => {
+      document.getElementById(`bar-${id}`).style.width = p + '%';
+    }, 300);
+    document.getElementById(`text-${id}`).textContent = `${c} / ${tot} — ${p}%`;
+  });
+
+  // Show panel
+  const panel = document.getElementById('results-panel');
+  panel.classList.add('visible');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function retryQuiz() {
+  state.answers.fill(null);
+  state.answered = 0;
+  state.correct = 0;
+  document.getElementById('results-panel').classList.remove('visible');
+  updateStats();
+  buildQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Init
+buildQuiz();
+</script>
+</body>
+</html>

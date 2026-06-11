@@ -7,6 +7,7 @@ IC3 GS6 xalqaro sertifikatiga tayyorlov platformasi. Ustozlar va xalqaro sertifi
 ## Tarkibi
 
 Bu — HTML, CSS va JavaScript asosidagi statik, moslashuvchan (responsive) veb-sayt. Backend talab qilinmaydi.
+Qo'shimcha ravishda, `auth.html` orqali localStorage asosida oddiy login va registratsiya tizimi mavjud.
 
 | Sahifa | Fayl | Tavsif |
 |--------|------|--------|
@@ -16,6 +17,7 @@ Bu — HTML, CSS va JavaScript asosidagi statik, moslashuvchan (responsive) veb-
 | Kitoblar | `books.html` | PDF qo'llanmalar to'plamlari |
 | Testlar | `tests.html` | Mock testlar + interaktiv namuna test |
 | Bog'lanish | `contact.html` | Telegram aloqa va xabar yuborish formasi |
+| Kirish | `auth.html` | Login, registratsiya va chiqish tizimi |
 
 ## Tuzilma
 
@@ -27,8 +29,9 @@ Bu — HTML, CSS va JavaScript asosidagi statik, moslashuvchan (responsive) veb-
 ├── books.html
 ├── tests.html
 ├── contact.html
+├── auth.html
 ├── css/style.css
-└── js/quiz.js, js/contact.js
+└── js/quiz.js, js/contact.js, js/auth.js
 ```
 
 ## Ishga tushirish

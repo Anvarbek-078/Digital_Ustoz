@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirish — Digital Ustoz Informatika</title>
+  <meta name="description" content="Oddiy login va registratsiya tizimi. Foydalanuvchi ma'lumotlari brauzerda localStorage orqali saqlanadi.">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">🛡️ Oddiy login va registratsiya tizimi.</div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="Digital Ustoz logo" class="logo-img">
+        Digital Ustoz <span>Informatika</span>
+      </a>
+      <button class="nav-toggle" aria-label="Menyuni ochish" onclick="document.body.classList.toggle('nav-open')">☰</button>
+      <nav class="main-nav">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="news.html">Yangiliklar</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="books.html">Kitoblar</a>
+        <a href="tests.html">Testlar</a>
+        <a href="contact.html">Bog'lanish</a>
+        <a href="auth.html" class="auth-link active">Kirish</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <h1>Login va registratsiya</h1>
+      <p>Hech qanday baza ulanmagan, oddiy va tez ishlaydigan tizim. Hisoblar brauzerda saqlanadi.</p>
+    </div>
+  </section>
+
+  <section class="auth-page">
+    <div class="container auth-shell">
+      <div class="auth-panel reveal">
+        <span class="auth-badge">Demo kirish</span>
+        <h1>Kirishni va ro'yxatdan o'tishni bir joyda boshqaring</h1>
+        <p>Oddiy login, registratsiya va chiqish tizimi.</p>
+        <ul class="auth-points">
+          <li><span>1</span> Yangi foydalanuvchi yarating va parolni tasdiqlang.</li>
+          <li><span>2</span> Email va parol bilan tizimga kiring.</li>
+          <li><span>3</span> Kerak bo'lsa, bitta tugma bilan chiqish qiling.</li>
+        </ul>
+        <div class="auth-current" id="auth-current-card" hidden></div>
+      </div>
+
+      <div class="auth-card reveal">
+        <div class="auth-tabs" role="tablist" aria-label="Kirish va registratsiya">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Kirish</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Ro'yxatdan o'tish</button>
+        </div>
+
+        <form class="auth-form active" id="login-form" novalidate>
+          <h2>Tizimga kirish</h2>
+          <p>Avval ro'yxatdan o'tgan email va parol bilan kiring.</p>
+          <label class="auth-field">Email
+            <input type="email" id="login-email" placeholder="example@mail.com" autocomplete="email" required>
+          </label>
+          <label class="auth-field">Parol
+            <input type="password" id="login-password" placeholder="********" autocomplete="current-password" required>
+          </label>
+          <div class="auth-row">
+            <span></span>
+            <a href="contact.html">Yordam kerakmi?</a>
+          </div>
+          <button type="submit" class="btn btn-primary">Kirish</button>
+          <div class="auth-status" id="login-status" aria-live="polite"></div>
+        </form>
+
+        <form class="auth-form" id="register-form" novalidate>
+          <h2>Yangi hisob yaratish</h2>
+          <p>Ism, email va parol bilan oddiy ro'yxatdan o'ting.</p>
+          <label class="auth-field">Ism familiya
+            <input type="text" id="register-name" placeholder="Ism Familiya" autocomplete="name" required>
+          </label>
+          <label class="auth-field">Email
+            <input type="email" id="register-email" placeholder="example@mail.com" autocomplete="email" required>
+          </label>
+          <label class="auth-field">Parol
+            <input type="password" id="register-password" placeholder="Kamida 6 ta belgi" autocomplete="new-password" required>
+          </label>
+          <label class="auth-field">Parolni tasdiqlang
+            <input type="password" id="register-confirm" placeholder="Parolni qayta kiriting" autocomplete="new-password" required>
+          </label>
+          <div class="auth-row">
+            <label><input type="checkbox" id="register-terms" required> Shartlarga roziman</label>
+            <span>Minimal tekshiruv bilan.</span>
+          </div>
+          <button type="submit" class="btn btn-primary">Ro'yxatdan o'tish</button>
+          <div class="auth-status" id="register-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong><img src="img/logo.svg" alt="" class="logo-img"> Digital Ustoz Informatika</strong>
+        <p>Sertifikat sari birgalikda!</p>
+      </div>
+      <div>
+        <p>Admin: <a href="https://t.me/IC3_masterUz">@IC3_masterUz</a></p>
+        <p>Bot: <a href="https://t.me/digital_ustoz_ic3_bot">@digital_ustoz_ic3_bot</a></p>
+        <p>Kanal: <a href="https://t.me/Informatika_ic3_ser" target="_blank">@Informatika_ic3_ser</a></p>
+      </div>
+      <div><p>&copy; 2026 Digital Ustoz Informatika</p></div>
+    </div>
+  </footer>
+  <button id="to-top" aria-label="Tepaga">↑</button>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
