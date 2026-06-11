@@ -1,5 +1,62 @@
 // Mobil menyu (barcha sahifalarda inline onclick bilan ham ishlaydi)
 
+var THEME_KEY = 'du_theme';
+
+function getStoredTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch (error) {
+    return null;
+  }
+}
+
+function setStoredTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (error) {}
+}
+
+function applyTheme(theme) {
+  document.body.setAttribute('data-theme', theme);
+  var toggle = document.querySelector('.theme-toggle');
+  if (toggle) {
+    var isDark = theme === 'dark';
+    toggle.setAttribute('aria-label', isDark ? 'Kunduzgi rejimga o‘tish' : 'Tungi rejimga o‘tish');
+    toggle.innerHTML = isDark ? '<span class="theme-icon">☀</span><span>Kun</span>' : '<span class="theme-icon">🌙</span><span>Tun</span>';
+  }
+}
+
+function initThemeToggle() {
+  var headerInner = document.querySelector('.header-inner');
+  if (!headerInner || document.querySelector('.theme-toggle')) return;
+
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'theme-toggle';
+  button.setAttribute('aria-label', 'Tungi rejimga o‘tish');
+  button.innerHTML = '<span class="theme-icon">🌙</span><span>Tun</span>';
+  button.addEventListener('click', function () {
+    var currentTheme = document.body.getAttribute('data-theme') || 'light';
+    var nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setStoredTheme(nextTheme);
+    applyTheme(nextTheme);
+  });
+
+  var navToggle = document.querySelector('.nav-toggle');
+  if (navToggle && navToggle.parentElement === headerInner) {
+    headerInner.insertBefore(button, navToggle.nextSibling);
+  } else {
+    headerInner.appendChild(button);
+  }
+}
+
+var preferredTheme = getStoredTheme();
+if (!preferredTheme) {
+  preferredTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+applyTheme(preferredTheme);
+document.addEventListener('DOMContentLoaded', initThemeToggle);
+
 // FAQ accordion
 document.querySelectorAll('.faq-item .faq-q').forEach(function (q) {
   q.addEventListener('click', function () {
