@@ -256,6 +256,20 @@ img{max-width:100%;display:block;}
 .banner h2{font-size:clamp(1.55rem,2.4vw,2.1rem);margin-bottom:12px;letter-spacing:-.03em;}
 .banner p{max-width:760px;margin:0 auto 22px;opacity:.96;}
 
+/* ===== ATTESTATION SPOTLIGHT ===== */
+.attestation-spotlight{padding:34px 0 12px;}
+.spotlight-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:24px;align-items:stretch;padding:30px;border:1px solid rgba(249,115,22,.24);border-radius:var(--radius);background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(255,247,237,.9));box-shadow:var(--shadow);}
+.spotlight-copy h2{max-width:620px;margin:12px 0 10px;font-size:clamp(1.7rem,3vw,2.55rem);line-height:1.15;letter-spacing:-.04em;}
+.spotlight-copy p{max-width:650px;color:var(--muted);}
+.spotlight-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
+.btn-outline-dark{border:2px solid rgba(37,99,235,.28);color:var(--blue-dark);background:rgba(255,255,255,.56);}
+.btn-outline-dark:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.spotlight-offers{display:grid;gap:14px;}
+.spotlight-offer{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:22px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#0f2b75,#2563eb);box-shadow:0 16px 30px rgba(37,99,235,.18);}
+.spotlight-offer-mock{background:linear-gradient(135deg,#c2410c,#f97316);box-shadow:0 16px 30px rgba(249,115,22,.18);}
+.offer-label{font-size:.78rem;font-weight:800;letter-spacing:.04em;}
+.spotlight-offer strong{font-size:1.5rem;line-height:1.2;}.spotlight-offer small{font-size:.76rem;font-weight:700;}.spotlight-offer span:last-child{font-size:.86rem;opacity:.9;}
+
 /* ===== TRAINING TRACKS ===== */
 .tracks-section{padding:52px 0 18px;}
 .tracks-intro{text-align:center;max-width:760px;margin:0 auto;}.tracks-intro .section-title{margin:10px 0;}.tracks-intro>p{color:var(--muted);}
@@ -897,6 +911,10 @@ body[data-theme='dark'] .quiz-frame-head strong{color:var(--text);}
   .news-card{padding:20px;}
   .news-card-heading{gap:10px;}
   .news-mark{font-size:1.75rem;}
+  .spotlight-grid{grid-template-columns:1fr;padding:22px;}
+  .spotlight-copy h2{font-size:1.7rem;}
+  .attestation-offer-grid{grid-template-columns:1fr;}
+  .attestation-contact{align-items:flex-start;flex-direction:column;}
   .platform-access{align-items:stretch;flex-direction:column;gap:16px;}
   .platform-access .btn{width:100%;}
   .community-links,.service-grid,.offer-grid,.course-columns{grid-template-columns:1fr;}
@@ -909,4 +927,31 @@ body[data-theme='dark'] .quiz-frame-head strong{color:var(--text);}
   .site-footer{padding:32px 0;}
   .site-footer p{font-size:.84rem;}
   #to-top{width:44px;height:44px;font-size:1.2rem;}
+}
+
+.attestation-pro-news{border-left-color:#16a34a;background:linear-gradient(135deg,rgba(240,253,244,.96),rgba(255,247,237,.9));}
+.attestation-pro-news .news-mark{color:rgba(22,163,74,.22);}
+.attestation-offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:22px 0;}
+.attestation-offer{padding:20px;border-radius:16px;background:rgba(255,255,255,.68);border:1px solid rgba(22,163,74,.16);}
+.attestation-offer-secondary{border-color:rgba(249,115,22,.2);background:rgba(255,247,237,.72);}
+.attestation-offer h3{font-size:1.08rem;margin:8px 0 6px;}
+.attestation-offer ul{margin:12px 0 16px;list-style:none;}
+.attestation-offer li{padding:3px 0 3px 22px;color:var(--muted);font-size:.9rem;position:relative;}
+.attestation-offer li::before{content:'✓';position:absolute;left:0;color:#16a34a;font-weight:900;}
+.attestation-price{display:block;color:var(--accent-dark);font-size:1.18rem;}
+.attestation-price small{color:var(--muted);font-size:.75rem;font-weight:600;}
+.attestation-contact{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding-top:16px;border-top:1px solid var(--border);font-weight:700;}
+.attestation-contact a{padding:7px 10px;border-radius:10px;background:rgba(37,99,235,.08);}
+
+body[data-theme='dark'] .spotlight-grid{background:linear-gradient(120deg,rgba(17,24,39,.96),rgba(30,41,59,.94));border-color:rgba(96,165,250,.22);}
+body[data-theme='dark'] .btn-outline-dark{background:rgba(17,24,39,.72);color:#bfdbfe;border-color:rgba(147,197,253,.45);}
+body[data-theme='dark'] .btn-outline-dark:hover{background:#2563eb;color:#fff;border-color:#2563eb;}
+body[data-theme='dark'] .attestation-pro-news{background:linear-gradient(135deg,rgba(17,45,32,.96),rgba(55,35,20,.94));}
+body[data-theme='dark'] .attestation-offer{background:rgba(15,23,42,.72);border-color:rgba(74,222,128,.2);}
+body[data-theme='dark'] .attestation-offer-secondary{background:rgba(67,32,16,.72);border-color:rgba(251,146,60,.25);}
+body[data-theme='dark'] .attestation-contact a{background:rgba(59,130,246,.18);}
+
+@media(max-width:760px){
+  .attestation-offer-grid{grid-template-columns:1fr;}
+  .attestation-contact{align-items:flex-start;flex-direction:column;}
 }
