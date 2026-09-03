@@ -142,6 +142,48 @@ if (authLink && currentAuthUser) {
   });
 }
 
+function initNavDropdowns() {
+  var dropdowns = document.querySelectorAll('.nav-dropdown');
+  dropdowns.forEach(function (dropdown) {
+    var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+    var menu = dropdown.querySelector('.nav-dropdown-menu');
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var isOpen = dropdown.classList.contains('open');
+      dropdowns.forEach(function (item) {
+        item.classList.remove('open');
+        var itemToggle = item.querySelector('.nav-dropdown-toggle');
+        if (itemToggle) itemToggle.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        dropdown.classList.add('open');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        dropdown.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  });
+
+  document.addEventListener('click', function (event) {
+    dropdowns.forEach(function (dropdown) {
+      var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+      if (!dropdown.contains(event.target) && toggle) {
+        dropdown.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+}
+
+initNavDropdowns();
+
 // Scroll-reveal animatsiyasi
 if ('IntersectionObserver' in window) {
   var revObs = new IntersectionObserver(function (entries) {
